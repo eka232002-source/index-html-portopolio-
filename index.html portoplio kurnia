@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurnia Eka Apsari - Portofolio Profesional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                    },
+                    fontFamily: {
+                        cursive: ['"Dancing Script"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap');
+        
+        body { font-family: 'Plus Jakarta Sans', sans-serif; transition: background-color 0.4s ease, color 0.4s ease; }
+        .font-cursive { font-family: 'Dancing Script', cursive; }
+        
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .dark .glass { background: rgba(15, 23, 42, 0.7); }
+        
+        /* Animasi Latar Belakang Bergerak */
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(180deg, rgba(59, 130, 246, 0.2) 0%, rgba(124, 58, 237, 0.2) 100%);
+            filter: blur(80px);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: move 20s infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%) rotate(0); }
+            to { transform: translate(30%, 30%) rotate(360deg); }
+        }
+
+        .project-card:hover img { transform: scale(1.05); }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 overflow-x-hidden">
+
+    <!-- Animasi Blobs Latar Belakang -->
+    <div class="blob top-0 left-0"></div>
+    <div class="blob bottom-0 right-0" style="animation-delay: -5s;"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <span class="text-xl font-bold tracking-tighter">KURNIA<span class="text-primary">.EKA</span></span>
+            <div class="flex items-center space-x-6">
+                <div class="hidden md:flex space-x-6 text-sm font-medium">
+                    <a href="#about" class="hover:text-primary transition">Tentang</a>
+                    <a href="#experience" class="hover:text-primary transition">Pengalaman</a>
+                    <a href="#skills" class="hover:text-primary transition">Skill</a>
+                    <a href="#projects" class="hover:text-primary transition">Proyek</a>
+                </div>
+                <button onclick="toggleDarkMode()" class="p-2 w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center transition hover:ring-2 ring-primary">
+                    <i id="theme-icon" class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="pt-32 pb-20 px-4">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="order-2 md:order-1">
+                <div class="inline-block px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold rounded-full mb-4 uppercase tracking-widest">
+                    Ilmu Komunikasi
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+                    <span class="font-cursive text-primary text-6xl md:text-8xl block mb-2">Kurnia Eka</span>
+                    Apsari
+                </h1>
+                <p class="text-lg text-slate-600 dark:text-slate-400 mb-8 leading-relaxed text-justify">
+                    Saya mahasiswa Ilmu Komunikasi di Institut Bisnis Muhammadiyah Bekasi. Saya memiliki sifat disiplin, rajin, dan suka belajar hal baru. Saya tertarik untuk bekerja dengan kreatif dan inovatif. Pengalaman saya mencakup pelatihan copywriting, UI/UX Design, Data Science, dan Digital Marketing. Berprestasi akademik sebagai peraih medali perak LKN.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="https://Wa.me/6285932551750" target="_blank" class="px-8 py-3 bg-primary text-white rounded-full font-bold shadow-lg shadow-blue-500/30 hover:scale-105 transition">Hubungi Saya</a>
+                    <button onclick="openModal()" class="px-8 py-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition flex items-center gap-2">
+                        <i class="fas fa-certificate"></i> Sertifikat
+                    </button>
+                </div>
+            </div>
+            <div class="order-1 md:order-2 flex justify-center relative">
+                <div class="w-64 h-64 md:w-80 md:h-80 bg-slate-200 dark:bg-slate-800 rounded-[2rem] overflow-hidden border-8 border-white dark:border-slate-900 shadow-2xl relative z-10 animate-[bounce_5s_infinite]">
+                    <img src="d:\DATA KURNIA\DOWNLOAD\WhatsApp Image 2025-11-24 at 09.18.40.jpeg" alt="Foto Kurnia" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute -bottom-6 -right-6 w-64 h-64 bg-primary/20 rounded-[2rem] rotate-12 -z-10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 flex items-center gap-3">
+                <span class="w-2 h-8 bg-primary rounded-full"></span> Pengalaman & Perjalanan
+            </h2>
+            
+            <div class="space-y-12 border-l-2 border-slate-200 dark:border-slate-800 ml-4 pl-8">
+                <!-- Magang -->
+                <div class="relative">
+                    <div class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-primary border-4 border-white dark:border-slate-900"></div>
+                    <span class="text-xs font-bold text-primary bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded">Maret - Juni 2024</span>
+                    <h3 class="text-xl font-bold mt-2">Magang Pelayanan Administrasi Kependudukan</h3>
+                    <p class="text-sm font-semibold text-slate-500 italic">Kelurahan Mustika Jaya Kota Bekasi</p>
+                </div>
+
+                <!-- Lomba Biologi -->
+                <div class="relative">
+                    <div class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-yellow-500 border-4 border-white dark:border-slate-900 shadow-[0_0_15px_rgba(234,179,8,0.5)]"></div>
+                    <span class="text-xs font-bold text-yellow-600 bg-yellow-50 dark:bg-yellow-900/20 px-2 py-1 rounded">26-28 November 2022</span>
+                    <h3 class="text-xl font-bold mt-2">Medali Perak Lomba Biologi</h3>
+                    <p class="text-sm font-semibold text-slate-500 italic">Lembaga Kompetensi Nasional (LKN)</p>
+                </div>
+
+                <!-- Sekretaris -->
+                <div class="relative">
+                    <div class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-slate-300 dark:bg-slate-700 border-4 border-white dark:border-slate-900"></div>
+                    <span class="text-xs font-bold text-primary bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded">Maret 2022 - Maret 2023</span>
+                    <h3 class="text-xl font-bold mt-2">Sekretaris 2 UKM LDK Al-Ghazi</h3>
+                    <p class="text-sm font-semibold text-slate-500 italic">IBM Bekasi</p>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Belajar bekerja sama, tanggung jawab, dan menjadi pemimpin selama 1 tahun menjabat.</p>
+                </div>
+
+                <!-- Jurnalisme -->
+                <div class="relative">
+                    <div class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-slate-300 dark:bg-slate-700 border-4 border-white dark:border-slate-900"></div>
+                    <span class="text-xs font-bold text-primary bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded">6 Januari 2022</span>
+                    <h3 class="text-xl font-bold mt-2">Penulis Berita Digital</h3>
+                    <p class="text-sm font-semibold text-slate-500 italic">Berita-kota.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Education -->
+    <section id="skills" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-8">
+            <!-- Pendidikan -->
+            <div class="p-8 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <i class="fas fa-graduation-cap text-primary"></i> Pendidikan
+                </h2>
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-bold text-lg">S1 Ilmu Komunikasi</h4>
+                        <p class="text-slate-500">Institut Bisnis Muhammadiyah Bekasi</p>
+                        <div class="mt-4 flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800 rounded-2xl">
+                            <span class="text-sm font-medium">IPS (IPK Terakhir)</span>
+                            <span class="text-xl font-bold text-primary underline decoration-2 underline-offset-4">86.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Keahlian -->
+            <div class="p-8 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <i class="fas fa-star text-primary"></i> Keahlian
+                </h2>
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Interpersonal</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 text-xs font-bold rounded-lg">Komunikasi</span>
+                            <span class="px-3 py-1 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 text-xs font-bold rounded-lg">Kerja Tim</span>
+                            <span class="px-3 py-1 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 text-xs font-bold rounded-lg">Kepemimpinan</span>
+                            <span class="px-3 py-1 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 text-xs font-bold rounded-lg">Adaptabilitas</span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Teknis</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="flex items-center gap-2 text-sm"><i class="fas fa-check-circle text-primary"></i> UI/UX Design</div>
+                            <div class="flex items-center gap-2 text-sm"><i class="fas fa-check-circle text-primary"></i> Edit Video</div>
+                            <div class="flex items-center gap-2 text-sm"><i class="fas fa-check-circle text-primary"></i> Fotografer</div>
+                            <div class="flex items-center gap-2 text-sm"><i class="fas fa-check-circle text-primary"></i> Data Science</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Gallery -->
+    <section id="projects" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-4 text-center">Proyek Kreatif</h2>
+            <p class="text-center text-slate-400 mb-12">Dokumentasi visual dan karya kreatif</p>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Foto Proyek -->
+                <div class="project-card group relative h-80 rounded-3xl overflow-hidden cursor-pointer border border-slate-700">
+                    <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?q=80&w=1000" class="w-full h-full object-cover transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/20 to-transparent p-8 flex flex-col justify-end">
+                        <i class="fas fa-camera text-3xl text-primary mb-2"></i>
+                        <h4 class="text-2xl font-bold italic">Photography Project</h4>
+                        <p class="text-sm text-slate-400 mt-2">Kumpulan foto dokumentasi dan jurnalistik.</p>
+                    </div>
+                </div>
+
+                <!-- Video Proyek -->
+                <div class="project-card group relative h-80 rounded-3xl overflow-hidden cursor-pointer border border-slate-700">
+                    <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?q=80&w=1000" class="w-full h-full object-cover transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/20 to-transparent p-8 flex flex-col justify-end">
+                        <i class="fas fa-play-circle text-3xl text-red-500 mb-2"></i>
+                        <h4 class="text-2xl font-bold italic">Video Production</h4>
+                        <p class="text-sm text-slate-400 mt-2">Editing video kreatif dan konten broadcasting.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Contact -->
+    <footer id="contact" class="py-20 border-t border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Ayo Terhubung!</h2>
+                <p class="text-slate-500">Klik ikon di bawah untuk menghubungi saya langsung.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-6 gap-4 mb-20">
+                <a href="https://www.linkedin.com/in/kurnia-eka-apsari-075559269/" target="_blank" class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-transparent hover:border-primary transition shadow-lg text-center group">
+                    <i class="fab fa-linkedin text-3xl text-[#0077b5] mb-2 group-hover:scale-110 transition inline-block"></i>
+                    <p class="text-[10px] font-bold uppercase tracking-widest mt-2">LinkedIn</p>
+                </a>
+                <a href="https://Wa.me/6285932551750" target="_blank" class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-transparent hover:border-primary transition shadow-lg text-center group">
+                    <i class="fab fa-whatsapp text-3xl text-[#25d366] mb-2 group-hover:scale-110 transition inline-block"></i>
+                    <p class="text-[10px] font-bold uppercase tracking-widest mt-2">WhatsApp</p>
+                </a>
+                <a href="https://www.instagram.com/akira_isamasu_zuina_16?igsh=dDBwYzVoc2h1cG85" target="_blank" class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-transparent hover:border-primary transition shadow-lg text-center group">
+                    <i class="fab fa-instagram text-3xl text-pink-500 mb-2 group-hover:scale-110 transition inline-block"></i>
+                    <p class="text-[10px] font-bold uppercase tracking-widest mt-2">Instagram</p>
+                </a>
+                <a href="https://www.tiktok.com/@akiraisamasuzuina_19?_r=1&_t=ZS-92jLUlwpVE0" target="_blank" class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-transparent hover:border-primary transition shadow-lg text-center group">
+                    <i class="fab fa-tiktok text-3xl text-slate-900 dark:text-white mb-2 group-hover:scale-110 transition inline-block"></i>
+                    <p class="text-[10px] font-bold uppercase tracking-widest mt-2">TikTok</p>
+                </a>
+                <a href="https://github.com/new" target="_blank" class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-transparent hover:border-primary transition shadow-lg text-center group">
+                    <i class="fab fa-github text-3xl text-slate-800 dark:text-slate-100 mb-2 group-hover:scale-110 transition inline-block"></i>
+                    <p class="text-[10px] font-bold uppercase tracking-widest mt-2">GitHub</p>
+                </a>
+                <a href="mailto:eka23200@gmail.com" class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-transparent hover:border-primary transition shadow-lg text-center group">
+                    <i class="fas fa-envelope text-3xl text-red-500 mb-2 group-hover:scale-110 transition inline-block"></i>
+                    <p class="text-[10px] font-bold uppercase tracking-widest mt-2">Email</p>
+                </a>
+            </div>
+            
+            <p class="text-center text-sm text-slate-400 font-medium italic">© 2024 Kurnia Eka Apsari. Dibuat dengan dedikasi.</p>
+        </div>
+    </footer>
+
+    <!-- Modal Sertifikat -->
+    <div id="certModal" class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-4xl rounded-[2.5rem] overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300" id="modalContent">
+            <div class="p-8 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+                <h3 class="font-bold text-2xl italic font-cursive text-primary">Pelatihan & Sertifikat</h3>
+                <button onclick="closeModal()" class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-red-100 hover:text-red-500 transition">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="p-8 max-h-[70vh] overflow-y-auto">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Daftar Sertifikat -->
+                    <div class="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-700">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+                                <i class="fas fa-laptop-code text-xl"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold">Digital Marketing</h5>
+                                <p class="text-xs text-slate-500 italic uppercase">Kominfo (BPPTIK)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-700">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+                                <i class="fab fa-figma text-xl"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold">UI/UX Design Journey</h5>
+                                <p class="text-xs text-slate-500 italic uppercase">Rakamin Academy</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-700">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+                                <i class="fas fa-database text-xl"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold">Data Science Batch 7</h5>
+                                <p class="text-xs text-slate-500 italic uppercase">Sang Sang Surya UI</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-700">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+                                <i class="fas fa-id-badge text-xl"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold">Personal Branding</h5>
+                                <p class="text-xs text-slate-500 italic uppercase">Emtek Group (SCTV/Indosiar)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.className = 'fas fa-moon';
+            } else {
+                html.classList.add('dark');
+                icon.className = 'fas fa-sun';
+            }
+        }
+
+        function openModal() {
+            const modal = document.getElementById('certModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            content.classList.remove('scale-95');
+            content.classList.add('scale-100');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('certModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            content.classList.add('scale-95');
+            content.classList.remove('scale-100');
+        }
+
+        // Close on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('certModal');
+            if (event.target == modal) closeModal();
+        }
+    </script>
+</body>
+</html>
